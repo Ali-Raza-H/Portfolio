@@ -719,10 +719,10 @@
 
 /*
   Responsive mosaic
-  The 12-column grid and dense flow work at every width. On narrow screens a
-  fixed 4-column track becomes unusably thin, so the track count drops and
-  each piece's span is re-derived in JS (--art-span-mobile) to keep roughly
-  the same visual weight. All values are fluid: no fixed pixel heights.
+  The mosaic is reserved for larger viewports, where multiple pieces have
+  enough room to sit alongside one another. On phones, each piece becomes a
+  single full-width card so the artwork is easy to inspect rather than being
+  squeezed into a miniature grid.
 */
 @media (max-width: 980px) {
   :root {
@@ -753,11 +753,11 @@
   }
 
   .graphic-case-study .graphics-gallery {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .graphic-case-study .graphic-piece {
-    grid-column: span var(--art-span-mobile, 4);
+    grid-column: 1 / -1;
   }
 
   .graphic-piece-copy {
