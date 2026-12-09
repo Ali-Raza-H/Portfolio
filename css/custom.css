@@ -735,6 +735,23 @@
     --mosaic-column-gap: clamp(.6rem, 2.5vw, .9rem);
   }
 
+  /*
+    Gallery cards can be taller than a phone viewport once their artwork and
+    caption are combined. Do not leave mobile content dependent on an
+    IntersectionObserver callback: if it is delayed or missed during a route
+    change, the page must still be readable.
+  */
+  body[data-page="graphics"] [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .graphic-case-study .graphic-piece[data-reveal] {
+    transition: border-color var(--motion-standard) ease,
+      box-shadow var(--motion-standard) ease;
+  }
+
   .graphic-case-study .graphics-gallery {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

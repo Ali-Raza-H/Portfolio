@@ -508,8 +508,16 @@ function contact(identity) {
   document.querySelector("[data-contact-details]").innerHTML = rows.join("");
 }
 function animatePage() {
+  /*
+    Reveal targets are content blocks, never page-length containers. The
+    wrapper of a graphic case study is deliberately absent: its height is
+    dominated by the mosaic gallery, which makes it roughly eight times the
+    viewport on a phone, and an element that tall can never be 12% visible - so
+    the observer never fired and the whole section stayed at opacity 0. Its own
+    heading, story blocks and pieces carry the animation instead.
+  */
   const targets = document.querySelectorAll(
-    ".page-intro, .home-hero .hero-copy, .portrait-wrap, .section-head, .about-heading, .about-card, .facts > div, .project, .experience-card, .education-card, .skill-row, .journey-item, .graphic-case-header, .graphic-case-study, .graphic-brief-attachment, .contact-main > *, .footer-top, .footer-bottom",
+    ".page-intro, .home-hero .hero-copy, .portrait-wrap, .section-head, .about-heading, .about-card, .facts > div, .project, .experience-card, .education-card, .skill-row, .journey-item, .graphic-case-header, .graphic-case-overview, .graphic-story-block, .graphic-brief-attachment, .contact-main > *, .footer-top, .footer-bottom",
   );
   const graphicPieces = document.querySelectorAll(
     ".graphic-case-study .graphic-piece",
